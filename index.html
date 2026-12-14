@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIP_KING</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 360px;
+  min-height: 520px;
+  background: #111;
+  border: 1px solid #b89632;
+  border-radius: 15px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 25px #b8963233;
+}
+
+.capa {
+  padding: 20px 10px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #b89632;
+}
+
+.coroa {
+  width: 105px;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 0 10px #d4af37);
+}
+
+.coroa svg {
+  width: 100%;
+}
+
+.capa h1 {
+  color: #d4af37;
+  font-size: 32px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 12px #b89632;
+}
+
+.linha {
+  width: 100px;
+  height: 2px;
+  background: #d4af37;
+  margin: 12px auto;
+}
+
+.capa h2 {
+  font-size: 42px;
+  color: #fff0a0;
+  letter-spacing: 8px;
+}
+
+.capa p {
+  color: #b89632;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+section h2 {
+  color: #d4af37;
+  margin-bottom: 15px;
+}
+
+section p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+button {
+  background: linear-gradient(135deg, #d4af37, #98751c);
+  color: #080808;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #080808;
+  color: white;
+  border: 1px solid #b89632;
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+  margin: 15px 0;
+  font-family: Arial, sans-serif;
+}
+
+#progresso {
+  color: #d4af37;
+  font-size: 13px;
+}
+
+.botoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 400px) {
+  .container {
+    max-width: 330px;
+    padding: 16px;
+  }
+
+  .capa h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header class="capa">
+  <div class="coroa">
+    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 45 L55 85 L100 15 L145 85 L180 45 L165 125 L35 125 Z"
+      fill="#d4af37" stroke="#f5d76e" stroke-width="5"/>
+      <path d="M35 110 H165" stroke="#fff0a0" stroke-width="5"/>
+      <circle cx="20" cy="40" r="9" fill="#f5d76e"/>
+      <circle cx="100" cy="12" r="9" fill="#f5d76e"/>
+      <circle cx="180" cy="40" r="9" fill="#f5d76e"/>
+    </svg>
+  </div>
+
+  <h1>RIP_KING</h1>
+  <div class="linha"></div>
+  <h2>RK</h2>
+  <p>O REI ESTÁ DE VOLTA</p>
+</header>
+
+<section id="inicio">
+  <h2>Bem-vindo ao RIP_KING</h2>
+  <p>Prepare-se para começar.</p>
+  <button onclick="iniciar()">COMEÇAR</button>
+</section>
+
+<section id="perguntas" hidden>
+  <p id="progresso"></p>
+  <h2 id="pergunta"></h2>
+
+  <textarea id="resposta"
+    placeholder="Digite sua resposta..."></textarea>
+
+  <div class="botoes">
+    <button onclick="voltar()">VOLTAR</button>
+    <button onclick="proxima()">PRÓXIMO</button>
+  </div>
+</section>
+
+<section id="final" hidden>
+  <h2>FINALIZADO!</h2>
+  <p>Você terminou o questionário.</p>
+  <button onclick="baixar()">BAIXAR RESPOSTAS</button>
+  <button onclick="location.reload()">RECOMEÇAR</button>
+</section>
+
+</main>
+
+<script>
+const perguntas = [
+  "Qual é o seu nome?",
+  "Quantos anos você tem?",
+  "Qual é o seu objetivo?",
+  "Qual é o seu maior sonho?",
+  "O que você mais gosta de fazer?",
+  "Qual é sua maior qualidade?",
+  "O que deseja aprender?",
+  "Qual é sua maior inspiração?",
+  "Onde você quer chegar?",
+  "O que significa vencer para você?",
+  "Deixe uma mensagem final:"
+];
+
+let atual = 0;
+let respostas = Array(perguntas.length).fill("");
+
+function iniciar() {
+  document.getElementById("inicio").hidden = true;
+  document.getElementById("perguntas").hidden = false;
+  mostrar();
+}
+
+function mostrar() {
+  document.getElementById("pergunta").textContent =
+    perguntas[atual];
+
+  document.getElementById("progresso").textContent =
+    "PERGUNTA " + (atual + 1) + " DE " + perguntas.length;
+
+  document.getElementById("resposta").value =
+    respostas[atual];
+}
+
+function guardar() {
+  respostas[atual] =
+    document.getElementById("resposta").value;
+
+  localStorage.setItem(
+    "rip_king_respostas",
+    JSON.stringify(respostas)
+  );
+}
+
+function proxima() {
+  guardar();
+
+  if (atual < perguntas.length - 1) {
+    atual++;
+    mostrar();
+  } else {
+    document.getElementById("perguntas").hidden = true;
+    document.getElementById("final").hidden = false;
+  }
+}
+
+function voltar() {
+  guardar();
+
+  if (atual > 0) {
+    atual--;
+    mostrar();
+  }
+}
+
+function baixar() {
+  guardar();
+
+  let texto = "RESPOSTAS RIP_KING\n\n";
+
+  perguntas.forEach((p, i) => {
+    texto += p + "\n";
+    texto += (respostas[i] || "Sem resposta") + "\n\n";
+  });
+
+  const arquivo = new Blob([texto], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(arquivo);
+  link.download = "respostas_RIP_KING.txt";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+
+const salvas = localStorage.getItem("rip_king_respostas");
+
+if (salvas) {
+  try {
+    const dados = JSON.parse(salvas);
+    if (Array.isArray(dados) && dados.length === perguntas.length) {
+      respostas = dados;
+    }
+  } catch (erro) {
+    console.log("Não foi possível carregar as respostas.");
+  }
+}
+</script>
+
+</body>
+</html>
