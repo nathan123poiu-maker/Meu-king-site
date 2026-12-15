@@ -100,7 +100,12 @@ button {
   margin: 6px;
 }
 
-button:active {
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button:active:not(:disabled) {
   transform: scale(0.96);
 }
 
@@ -120,12 +125,6 @@ textarea {
 #progresso {
   color: #d4af37;
   font-size: 13px;
-}
-
-.botoes {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
 }
 
 [hidden] {
@@ -177,20 +176,23 @@ textarea {
   <p id="progresso"></p>
   <h2 id="pergunta"></h2>
 
-  <textarea id="resposta"
-    placeholder="Digite sua resposta..."></textarea>
+  <textarea
+    id="resposta"
+    placeholder="Digite sua resposta..."
+    oninput="verificarResposta()"
+  ></textarea>
 
-  <div class="botoes">
-    <button onclick="voltar()">VOLTAR</button>
-    <button onclick="proxima()">PRÓXIMO</button>
+  <div>
+    <button id="botaoProximo" onclick="proxima()" disabled>
+      PRÓXIMO
+    </button>
   </div>
 </section>
 
 <section id="final" hidden>
   <h2>FINALIZADO!</h2>
   <p>Você terminou o questionário.</p>
-  <button onclick="baixar()">BAIXAR RESPOSTAS</button>
-  <button onclick="location.reload()">RECOMEÇAR</button>
+  <button onclick="recomecar()">RECOMEÇAR</button>
 </section>
 
 </main>
@@ -228,11 +230,20 @@ function mostrar() {
 
   document.getElementById("resposta").value =
     respostas[atual];
+
+  verificarResposta();
+}
+
+function verificarResposta() {
+  const resposta = document.getElementById("resposta").value.trim();
+
+  document.getElementById("botaoProximo").disabled =
+    resposta.length === 0;
 }
 
 function guardar() {
   respostas[atual] =
-    document.getElementById("resposta").value;
+    document.getElementById("resposta").value.trim();
 
   localStorage.setItem(
     "rip_king_respostas",
@@ -243,6 +254,11 @@ function guardar() {
 function proxima() {
   guardar();
 
+  if (!respostas[atual]) {
+    alert("Responda esta pergunta antes de continuar!");
+    return;
+  }
+
   if (atual < perguntas.length - 1) {
     atual++;
     mostrar();
@@ -252,35 +268,14 @@ function proxima() {
   }
 }
 
-function voltar() {
-  guardar();
+function recomecar() {
+  localStorage.removeItem("rip_king_respostas");
+  respostas = Array(perguntas.length).fill("");
+  atual = 0;
 
-  if (atual > 0) {
-    atual--;
-    mostrar();
-  }
-}
-
-function baixar() {
-  guardar();
-
-  let texto = "RESPOSTAS RIP_KING\n\n";
-
-  perguntas.forEach((p, i) => {
-    texto += p + "\n";
-    texto += (respostas[i] || "Sem resposta") + "\n\n";
-  });
-
-  const arquivo = new Blob([texto], {
-    type: "text/plain;charset=utf-8"
-  });
-
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(arquivo);
-  link.download = "respostas_RIP_KING.txt";
-  link.click();
-
-  URL.revokeObjectURL(link.href);
+  document.getElementById("final").hidden = true;
+  document.getElementById("perguntas").hidden = true;
+  document.getElementById("inicio").hidden = false;
 }
 
 const salvas = localStorage.getItem("rip_king_respostas");
@@ -288,6 +283,7 @@ const salvas = localStorage.getItem("rip_king_respostas");
 if (salvas) {
   try {
     const dados = JSON.parse(salvas);
+
     if (Array.isArray(dados) && dados.length === perguntas.length) {
       respostas = dados;
     }
