@@ -1,297 +1,333 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIP_KING</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
-}
-
-.container {
-  width: 100%;
-  max-width: 360px;
-  min-height: 520px;
-  background: #111;
-  border: 1px solid #b89632;
-  border-radius: 15px;
-  padding: 22px;
-  text-align: center;
-  box-shadow: 0 0 25px #b8963233;
-}
-
-.capa {
-  padding: 20px 10px;
-  margin-bottom: 25px;
-  border-bottom: 1px solid #b89632;
-}
-
-.coroa {
-  width: 105px;
-  margin: 0 auto 10px;
-  filter: drop-shadow(0 0 10px #d4af37);
-}
-
-.coroa svg {
-  width: 100%;
-}
-
-.capa h1 {
-  color: #d4af37;
-  font-size: 32px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 12px #b89632;
-}
-
-.linha {
-  width: 100px;
-  height: 2px;
-  background: #d4af37;
-  margin: 12px auto;
-}
-
-.capa h2 {
-  font-size: 42px;
-  color: #fff0a0;
-  letter-spacing: 8px;
-}
-
-.capa p {
-  color: #b89632;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 8px;
-}
-
-section h2 {
-  color: #d4af37;
-  margin-bottom: 15px;
-}
-
-section p {
-  color: #ccc;
-  margin-bottom: 20px;
-}
-
-button {
-  background: linear-gradient(135deg, #d4af37, #98751c);
-  color: #080808;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 6px;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
-textarea {
-  width: 100%;
-  height: 120px;
-  background: #080808;
-  color: white;
-  border: 1px solid #b89632;
-  border-radius: 8px;
-  padding: 12px;
-  resize: vertical;
-  margin: 15px 0;
-  font-family: Arial, sans-serif;
-}
-
-#progresso {
-  color: #d4af37;
-  font-size: 13px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-@media (max-width: 400px) {
-  .container {
-    max-width: 330px;
-    padding: 16px;
-  }
-
-  .capa h1 {
-    font-size: 27px;
-  }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTUNE TIGER</title>
+    <style>
+        body {
+            background-color: #2c0000;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 10px #ff6600;
+        }
+        .balance-box {
+            background: linear-gradient(to bottom, #4a0000, #2c0000);
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            padding: 10px;
+            width: 90%;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+        }
+        .balance-label {
+            font-size: 12px;
+            color: #ccc;
+        }
+        .balance-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .game-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: #550000;
+            border-radius: 15px;
+            border: 4px solid #ffcc00;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 5px;
+        }
+        .slot-cell {
+            background: #330000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 1px solid #770000;
+        }
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .spin-btn {
+            background: linear-gradient(to bottom, #ffcc00, #ff9900);
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #cc7a00;
+            transition: transform 0.1s;
+        }
+        .spin-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #cc7a00;
+        }
+        .win-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #ffcc00;
+            display: none;
+            z-index: 10;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
 </head>
-
 <body>
 
-<main class="container">
+    <div class="header">
+        <div class="logo">🐯 FORTUNE TIGER 🐯</div>
+    </div>
 
-<header class="capa">
-  <div class="coroa">
-    <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 45 L55 85 L100 15 L145 85 L180 45 L165 125 L35 125 Z"
-      fill="#d4af37" stroke="#f5d76e" stroke-width="5"/>
-      <path d="M35 110 H165" stroke="#fff0a0" stroke-width="5"/>
-      <circle cx="20" cy="40" r="9" fill="#f5d76e"/>
-      <circle cx="100" cy="12" r="9" fill="#f5d76e"/>
-      <circle cx="180" cy="40" r="9" fill="#f5d76e"/>
-    </svg>
-  </div>
+    <div class="balance-box">
+        <div class="balance-label">SALDO DA CONTA</div>
+        <div class="balance-value">R$ 1.500,00</div>
+    </div>
 
-  <h1>RIP_KING</h1>
-  <div class="linha"></div>
-  <h2>RK</h2>
-  <p>O REI ESTÁ DE VOLTA</p>
-</header>
+    <div class="game-container" id="grid">
+        <!-- Células geradas via JS -->
+    </div>
 
-<section id="inicio">
-  <h2>Bem-vindo ao RIP_KING</h2>
-  <p>Prepare-se para começar.</p>
-  <button onclick="iniciar()">COMEÇAR</button>
-</section>
+    <div class="win-message" id="winMsg">BIG WIN!</div>
 
-<section id="perguntas" hidden>
-  <p id="progresso"></p>
-  <h2 id="pergunta"></h2>
+    <div class="controls">
+        <button class="spin-btn" onclick="spin()">GIRAR</button>
+    </div>
 
-  <textarea
-    id="resposta"
-    placeholder="Digite sua resposta..."
-    oninput="verificarResposta()"
-  ></textarea>
+    <script>
+        const symbols = ['🍊', '🧧', '💣', '🏮', '🐯', '💰'];
+        const grid = document.getElementById('grid');
+        const winMsg = document.getElementById('winMsg');
 
-  <div>
-    <button id="botaoProximo" onclick="proxima()" disabled>
-      PRÓXIMO
-    </button>
-  </div>
-</section>
+        // Inicializa o grid vazio
+        for(let i=0; i<9; i++) {
+            let cell = document.createElement('div');
+            cell.className = 'slot-cell';
+            cell.innerText = '';
+            grid.appendChild(cell);
+        }
 
-<section id="final" hidden>
-  <h2>FINALIZADO!</h2>
-  <p>Você terminou o questionário.</p>
-  <button onclick="recomecar()">RECOMEÇAR</button>
-</section>
+        function spin() {
+            winMsg.style.display = 'none';
+            const cells = document.querySelectorAll('.slot-cell');
+            
+            // Efeito visual simples
+            let interval = setInterval(() => {
+                cells.forEach(c => c.innerText = symbols[Math.floor(Math.random() * symbols.length)]);
+            }, 100);
 
-</main>
+            setTimeout(() => {
+                clearInterval(interval);
+                // Força um ganho simples para demonstração
+                if(Math.random() > 0.5) {
+                    cells.forEach(c => c.innerText = '🐯');
+                    winMsg.style.display = 'block';
+                    setTimeout(() => winMsg.style.display = 'none', 2000);
+                } else {
+                    // Gera aleatório
+                    cells.forEach(c => c.innerText = symbols[Math.floor(Math.random() * symbols.length)]);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTUNE TIGER</title>
+    <style>
+        body {
+            background-color: #2c0000;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 10px #ff6600;
+        }
+        .balance-box {
+            background: linear-gradient(to bottom, #4a0000, #2c0000);
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            padding: 10px;
+            width: 90%;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+        }
+        .balance-label {
+            font-size: 12px;
+            color: #ccc;
+        }
+        .balance-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .game-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: #550000;
+            border-radius: 15px;
+            border: 4px solid #ffcc00;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 5px;
+        }
+        .slot-cell {
+            background: #330000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 1px solid #770000;
+        }
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .spin-btn {
+            background: linear-gradient(to bottom, #ffcc00, #ff9900);
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #cc7a00;
+            transition: transform 0.1s;
+        }
+        .spin-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #cc7a00;
+        }
+        .win-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px #ffcc00;
+            display: none;
+            z-index: 10;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
 
-<script>
-const perguntas = [
-  "Qual é o seu nome?",
-  "Quantos anos você tem?",
-  "Qual é o seu objetivo?",
-  "Qual é o seu maior sonho?",
-  "O que você mais gosta de fazer?",
-  "Qual é sua maior qualidade?",
-  "O que deseja aprender?",
-  "Qual é sua maior inspiração?",
-  "Onde você quer chegar?",
-  "O que significa vencer para você?",
-  "Deixe uma mensagem final:"
-];
+    <div class="header">
+        <div class="logo">🐯 FORTUNE TIGER 🐯</div>
+    </div>
 
-let atual = 0;
-let respostas = Array(perguntas.length).fill("");
+    <div class="balance-box">
+        <div class="balance-label">SALDO DA CONTA</div>
+        <div class="balance-value">R$ 1.500,00</div>
+    </div>
 
-function iniciar() {
-  document.getElementById("inicio").hidden = true;
-  document.getElementById("perguntas").hidden = false;
-  mostrar();
-}
+    <div class="game-container" id="grid">
+        <!-- Células geradas via JS -->
+    </div>
 
-function mostrar() {
-  document.getElementById("pergunta").textContent =
-    perguntas[atual];
+    <div class="win-message" id="winMsg">BIG WIN!</div>
 
-  document.getElementById("progresso").textContent =
-    "PERGUNTA " + (atual + 1) + " DE " + perguntas.length;
+    <div class="controls">
+        <button class="spin-btn" onclick="spin()">GIRAR</button>
+    </div>
 
-  document.getElementById("resposta").value =
-    respostas[atual];
+    <script>
+        const symbols = ['🍊', '🧧', '💣', '🏮', '🐯', '💰'];
+        const grid = document.getElementById('grid');
+        const winMsg = document.getElementById('winMsg');
 
-  verificarResposta();
-}
+        // Inicializa o grid vazio
+        for(let i=0; i<9; i++) {
+            let cell = document.createElement('div');
+            cell.className = 'slot-cell';
+            cell.innerText = '';
+            grid.appendChild(cell);
+        }
 
-function verificarResposta() {
-  const resposta = document.getElementById("resposta").value.trim();
+        function spin() {
+            winMsg.style.display = 'none';
+            const cells = document.querySelectorAll('.slot-cell');
+            
+            // Efeito visual simples
+            let interval = setInterval(() => {
+                cells.forEach(c => c.innerText = symbols[Math.floor(Math.random() * symbols.length)]);
+            }, 100);
 
-  document.getElementById("botaoProximo").disabled =
-    resposta.length === 0;
-}
-
-function guardar() {
-  respostas[atual] =
-    document.getElementById("resposta").value.trim();
-
-  localStorage.setItem(
-    "rip_king_respostas",
-    JSON.stringify(respostas)
-  );
-}
-
-function proxima() {
-  guardar();
-
-  if (!respostas[atual]) {
-    alert("Responda esta pergunta antes de continuar!");
-    return;
-  }
-
-  if (atual < perguntas.length - 1) {
-    atual++;
-    mostrar();
-  } else {
-    document.getElementById("perguntas").hidden = true;
-    document.getElementById("final").hidden = false;
-  }
-}
-
-function recomecar() {
-  localStorage.removeItem("rip_king_respostas");
-  respostas = Array(perguntas.length).fill("");
-  atual = 0;
-
-  document.getElementById("final").hidden = true;
-  document.getElementById("perguntas").hidden = true;
-  document.getElementById("inicio").hidden = false;
-}
-
-const salvas = localStorage.getItem("rip_king_respostas");
-
-if (salvas) {
-  try {
-    const dados = JSON.parse(salvas);
-
-    if (Array.isArray(dados) && dados.length === perguntas.length) {
-      respostas = dados;
-    }
-  } catch (erro) {
-    console.log("Não foi possível carregar as respostas.");
-  }
-}
-</script>
-
+            setTimeout(() => {
+                clearInterval(interval);
+                // Força um ganho simples para demonstração
+                if(Math.random() > 0.5) {
+                    cells.forEach(c => c.innerText = '🐯');
+                    winMsg.style.display = 'block';
+                    setTimeout(() => winMsg.style.display = 'none', 2000);
+                } else {
+                    // Gera aleatório
+                    cells.forEach(c => c.innerText = symbols[Math.floor(Math.random() * symbols.length)]);
+                }
+            }, 1000);
+        }
+    </script>
 </body>
 </html>
